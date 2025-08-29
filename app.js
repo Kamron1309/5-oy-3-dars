@@ -1,4 +1,3 @@
-// Sekundomer funktsiyalari
 let startTime;
 let elapsedTime = 0;
 let timerInterval;
@@ -27,7 +26,7 @@ function startTimer() {
     startBtn.disabled = true;
     stopBtn.disabled = false;
     resetBtn.disabled = false;
-    
+
     // Tugma animatsiyasi
     startBtn.style.transform = 'scale(0.95)';
     setTimeout(() => {
@@ -39,7 +38,7 @@ function stopTimer() {
     clearInterval(timerInterval);
     startBtn.disabled = false;
     stopBtn.disabled = true;
-    
+
     // Tugma animatsiyasi
     stopBtn.style.transform = 'scale(0.95)';
     setTimeout(() => {
@@ -54,7 +53,7 @@ function resetTimer() {
     startBtn.disabled = false;
     stopBtn.disabled = true;
     resetBtn.disabled = true;
-    
+
     // Tugma animatsiyasi
     resetBtn.style.transform = 'scale(0.95)';
     setTimeout(() => {
@@ -66,11 +65,9 @@ startBtn.addEventListener('click', startTimer);
 stopBtn.addEventListener('click', stopTimer);
 resetBtn.addEventListener('click', resetTimer);
 
-// Dastlabki holat
 stopBtn.disabled = true;
 resetBtn.disabled = true;
 
-// To-Do List funktsiyalari
 document.addEventListener('DOMContentLoaded', function () {
     const addBtn = document.getElementById('addBtn');
     const taskList = document.getElementById('taskList');
@@ -81,20 +78,17 @@ document.addEventListener('DOMContentLoaded', function () {
     let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
     let currentFilter = 'all';
 
-    // Dasturni ishga tushirish
     init();
 
-    // Vazifa qo'shish
     addBtn.addEventListener('click', addTask);
 
-    // Filtrlash
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             currentFilter = btn.dataset.filter;
             renderTasks();
-            
+
             // Tugma animatsiyasi
             btn.style.transform = 'scale(0.95)';
             setTimeout(() => {
@@ -120,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
             saveTasks();
             renderTasks();
             updateCounter();
-            
+
             // Tugma animatsiyasi
             addBtn.style.transform = 'scale(0.95)';
             setTimeout(() => {
@@ -170,11 +164,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             taskList.appendChild(taskEl);
 
-            // Bajarilgan deb belgilash
             const doneBtn = taskEl.querySelector('.done-btn');
             doneBtn.addEventListener('click', () => toggleTaskCompletion(task.id));
 
-            // O'chirish
             const deleteBtn = taskEl.querySelector('.delete-btn');
             deleteBtn.addEventListener('click', () => deleteTask(task.id));
         });
